@@ -1258,7 +1258,7 @@ static FILE *fopenat(int dirfd, const char *pathname)
 	FILE *f;
 	int fd;
 
-	fd = openat(dirfd, pathname, O_RDONLY | O_CLOEXEC);
+	fd = openat(dirfd, pathname, O_RDONLY | O_CLOEXEC | O_DIRECTORY);
 	if (fd < 0) return NULL;
 
 	f = fdopen(fd, "r");
@@ -1284,7 +1284,7 @@ static void idcache_load_users(int root_fd, struct apk_id_hash *idh)
 	do {
 #ifdef HAVE_FGETPWENT_R
 		fgetpwent_r(in, &pwent, buf, sizeof(buf), &pwd);
-#elif !defined(__APPLE__)
+#elif !defined(__APPLE__) && !defined(__QNX__)
 		pwd = fgetpwent(in);
 #else
 # warning macOS does not support nested /etc/passwd databases, using system one.
@@ -1317,7 +1317,7 @@ static void idcache_load_groups(int root_fd, struct apk_id_hash *idh)
 	do {
 #ifdef HAVE_FGETGRENT_R
 		fgetgrent_r(in, &grent, buf, sizeof(buf), &grp);
-#elif !defined(__APPLE__)
+#elif !defined(__APPLE__) && !defined(__QNX__)
 		grp = fgetgrent(in);
 #else
 # warning macOS does not support nested /etc/group databases, using system one.

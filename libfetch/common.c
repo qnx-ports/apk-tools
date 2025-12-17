@@ -219,8 +219,10 @@ fetch_connect(struct url *cache_url, struct url *url, int af, int verbose)
 	if (verbose)
 		fetch_info("connecting to %s:%d", url->host, url->port);
 
+#if !defined(__QNX__) || __QNX__ >= 800
 	if (fetchTimeout)
 		sock_flags |= SOCK_NONBLOCK;
+#endif
 
 	/* try to connect */
 	for (sd = -1, res = res0; res; sd = -1, res = res->ai_next) {
@@ -276,8 +278,10 @@ fetch_connect(struct url *cache_url, struct url *url, int af, int verbose)
 		return (NULL);
 	}
 
+#if !defined(__QNX__) || __QNX__ >= 800
 	if (sock_flags & SOCK_NONBLOCK)
 		fcntl(sd, F_SETFL, fcntl(sd, F_GETFL) & ~O_NONBLOCK);
+#endif
 
 	if ((conn = fetch_reopen(sd)) == NULL) {
 		fetch_syserr();

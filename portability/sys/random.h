@@ -1,4 +1,6 @@
+#ifndef __QNX__
 #include_next <sys/random.h>
+#endif
 #include <sys/types.h>
 
 #ifdef NEED_GETRANDOM

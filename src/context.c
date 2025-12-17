@@ -77,8 +77,8 @@ int apk_ctx_prepare(struct apk_ctx *ac)
 	}
 	if (!IS_ERR(ac->uvol) && (ac->uvol[0] != '/' || access(ac->uvol, X_OK) != 0))
 		ac->uvol = ERR_PTR(-APKE_UVOL_NOT_AVAILABLE);
-
-	ac->root_fd = openat(AT_FDCWD, ac->root, O_DIRECTORY | O_RDONLY | O_CLOEXEC);
+    // Thanks QNX
+	ac->root_fd = open(ac->root, O_RDONLY | O_CLOEXEC | O_DIRECTORY);
 	if (ac->root_fd < 0 && (ac->open_flags & APK_OPENF_CREATE)) {
 		mkdirat(AT_FDCWD, ac->root, 0755);
 		ac->root_fd = openat(AT_FDCWD, ac->root, O_DIRECTORY | O_RDONLY | O_CLOEXEC);
